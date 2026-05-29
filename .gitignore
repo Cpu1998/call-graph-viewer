@@ -1,4 +1,5 @@
 node_modules/
 dist/
-*.vsix
 .vscode-test/
+# 排除根目录的 vsix，但保留 releases 目录
+/*.vsix
