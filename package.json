@@ -2,12 +2,15 @@
   "name": "call-graph-viewer",
   "displayName": "Call Graph Viewer",
   "description": "Visualize file dependency and function call graphs with an interactive tree view inspired by Vue DevTools",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "local",
   "engines": {
     "vscode": "^1.85.0"
   },
-  "categories": ["Programming Languages", "Visualization"],
+  "categories": [
+    "Programming Languages",
+    "Visualization"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
@@ -66,19 +69,32 @@
         },
         "callGraph.layoutDirection": {
           "type": "string",
-          "enum": ["LR", "TB", "RL", "BT"],
+          "enum": [
+            "LR",
+            "TB",
+            "RL",
+            "BT"
+          ],
           "default": "LR",
           "description": "Graph layout direction: LR (left-to-right), TB (top-to-bottom), RL (right-to-left), BT (bottom-to-top)"
         },
         "callGraph.theme": {
           "type": "string",
-          "enum": ["dark", "light", "auto"],
+          "enum": [
+            "dark",
+            "light",
+            "auto"
+          ],
           "default": "auto",
           "description": "Color theme for the graph"
         },
         "callGraph.excludePatterns": {
           "type": "array",
-          "default": ["**/node_modules/**", "**/dist/**", "**/.git/**"],
+          "default": [
+            "**/node_modules/**",
+            "**/dist/**",
+            "**/.git/**"
+          ],
           "description": "Glob patterns for files to exclude from analysis"
         }
       }
@@ -92,8 +108,8 @@
     "dev": "tsc --watch"
   },
   "devDependencies": {
-    "@types/vscode": "^1.85.0",
     "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
     "esbuild": "^0.20.0",
     "typescript": "^5.3.0"
   },
