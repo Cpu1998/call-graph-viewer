@@ -33,6 +33,11 @@
         "title": "Auto Layout",
         "category": "Call Graph",
         "icon": "$(layout)"
+      },
+      {
+        "command": "callGraph.showWorkspaceGraph",
+        "title": "Show Workspace Dependency Graph",
+        "category": "Call Graph"
       }
     ],
     "menus": {

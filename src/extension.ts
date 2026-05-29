@@ -41,7 +41,26 @@ export function activate(context: vscode.ExtensionContext) {
     CallGraphPanel.currentPanel?.autoLayout();
   });
 
-  context.subscriptions.push(showGraphCmd, showFileGraphCmd, refreshCmd, autoLayoutCmd);
+  const showWorkspaceGraphCmd = vscode.commands.registerCommand('callGraph.showWorkspaceGraph', async () => {
+    const folders = vscode.workspace.workspaceFolders;
+    if (!folders || folders.length === 0) {
+      vscode.window.showWarningMessage('No workspace folder open.');
+      return;
+    }
+    const folder = folders.length === 1 ? folders[0] : await vscode.window.showWorkspaceFolderPick();
+    if (!folder) return;
+
+    vscode.window.withProgress(
+      { location: vscode.ProgressLocation.Notification, title: 'Scanning workspace dependencies...', cancellable: false },
+      async () => {
+        const graph = await analyzerManager.workspaceAnalyzer.analyzeWorkspace(folder);
+        const panel = CallGraphPanel.createOrShow(context.extensionUri, folder.uri);
+        panel.updateGraph(graph);
+      }
+    );
+  });
+
+  context.subscriptions.push(showGraphCmd, showFileGraphCmd, refreshCmd, autoLayoutCmd, showWorkspaceGraphCmd);
 }
 
 async function showCallGraph(context: vscode.ExtensionContext, uri: vscode.Uri) {
