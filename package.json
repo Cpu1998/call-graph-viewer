@@ -1,0 +1,102 @@
+{
+  "name": "call-graph-viewer",
+  "displayName": "Call Graph Viewer",
+  "description": "Visualize file dependency and function call graphs with an interactive tree view inspired by Vue DevTools",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Visualization"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "callGraph.show",
+        "title": "Show Call Graph",
+        "category": "Call Graph"
+      },
+      {
+        "command": "callGraph.showFileGraph",
+        "title": "Show Call Graph for Current File",
+        "category": "Call Graph"
+      },
+      {
+        "command": "callGraph.refresh",
+        "title": "Refresh Call Graph",
+        "category": "Call Graph",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "callGraph.autoLayout",
+        "title": "Auto Layout",
+        "category": "Call Graph",
+        "icon": "$(layout)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "callGraph.showFileGraph",
+          "when": "editorLangId == javascript || editorLangId == typescript || editorLangId == javascriptreact || editorLangId == typescriptreact || editorLangId == python || editorLangId == go",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "callGraph.show",
+          "when": "resourceLangId == javascript || resourceLangId == typescript || resourceLangId == javascriptreact || resourceLangId == typescriptreact || resourceLangId == python || resourceLangId == go",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Call Graph Viewer",
+      "properties": {
+        "callGraph.maxDepth": {
+          "type": "number",
+          "default": 10,
+          "description": "Maximum depth of call graph traversal"
+        },
+        "callGraph.layoutDirection": {
+          "type": "string",
+          "enum": ["LR", "TB", "RL", "BT"],
+          "default": "LR",
+          "description": "Graph layout direction: LR (left-to-right), TB (top-to-bottom), RL (right-to-left), BT (bottom-to-top)"
+        },
+        "callGraph.theme": {
+          "type": "string",
+          "enum": ["dark", "light", "auto"],
+          "default": "auto",
+          "description": "Color theme for the graph"
+        },
+        "callGraph.excludePatterns": {
+          "type": "array",
+          "default": ["**/node_modules/**", "**/dist/**", "**/.git/**"],
+          "description": "Glob patterns for files to exclude from analysis"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "lint": "eslint src --ext ts",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.24.0",
+    "@babel/traverse": "^7.24.0",
+    "@babel/types": "^7.24.0",
+    "glob": "^10.3.0",
+    "picomatch": "^4.0.0"
+  }
+}
